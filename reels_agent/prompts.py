@@ -27,7 +27,8 @@ the hook.
 Use 'blur' for screen recordings, text, or wide shots where cropping loses content. \
 Vertical sources need no special handling.
 - Captions on (unless the brief says no). Fix obvious transcription mistakes with \
-word_fixes, especially names and terms.
+word_fixes, especially names and terms. Put about one key word per 5 seconds into \
+captions.keywords (the core of each thought); they are shown in an accent color.
 - Titles are on the output timeline. Keep them short and inside the screen.
 
 Work method: call get_overview first. Look at a few frames of each source before \

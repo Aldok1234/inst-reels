@@ -127,3 +127,11 @@ def test_agent_tools_drive_the_render(ws, tmp_path):
     assert sum(b["type"] == "image" for b in preview) == 4
     assert "final.mp4" in tools["render_final"].call({})
     assert (tmp_path / "final.project.json").exists()
+
+
+def test_keyword_matching_handles_russian_forms():
+    from reels_agent.captions import is_keyword
+    assert is_keyword("ОШИБКИ,", ["ошибка"])
+    assert is_keyword("ошибкой", ["ошибка"])
+    assert not is_keyword("в", ["ошибка"])
+    assert not is_keyword("деньги", ["ошибка"])

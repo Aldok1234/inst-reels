@@ -64,6 +64,20 @@ def _chunks(words: list[Word], n: int) -> list[list[Word]]:
     return chunks
 
 
+def _norm(text: str) -> str:
+    return "".join(ch for ch in text.lower() if ch.isalnum())
+
+
+def is_keyword(text: str, keywords: list[str]) -> bool:
+    """Match by prefix so Russian word forms count: 'ошибк' matches 'ошибки', 'ошибкой'."""
+    w = _norm(text)
+    for k in keywords:
+        k = _norm(k)
+        if k and (w == k or (len(k) >= 4 and w.startswith(k[: max(4, len(k) - 2)]))):
+            return True
+    return False
+
+
 def build_ass(plan: EditPlan, words_by_source: dict[int, list[Word]], out: str | Path) -> Path:
     c = plan.captions
     W, H = specs.WIDTH, specs.HEIGHT
@@ -86,6 +100,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     total = plan.duration
     hl = _ass_color(c.highlight)
     base = _ass_color(c.color)
+    kw = _ass_color(c.keyword_color)
     cx = int(W * (1 - specs.SAFE_RIGHT) / 2)
 
     if c.enabled:
@@ -98,7 +113,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     parts = []
                     for j, t in enumerate(texts):
                         t = _escape(t)
-                        parts.append(f"{{\\c{hl}}}{t}{{\\c{base}}}" if j == i else t)
+                        if j == i:
+                            parts.append(f"{{\\c{hl}}}{t}{{\\c{base}}}")
+                        elif is_keyword(chunk[j].text, c.keywords):
+                            parts.append(f"{{\\c{kw}}}{t}{{\\c{base}}}")
+                        else:
+                            parts.append(t)
                     pop = "\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)" if i == 0 else ""
                     lines.append(
                         f"Dialogue: 0,{_ts(start)},{_ts(min(end, total))},Caption,,0,0,0,,"

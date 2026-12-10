@@ -36,6 +36,11 @@ class Captions(BaseModel):
     size: int = Field(80, ge=40, le=140, description="Font size at 1080x1920.")
     color: str = "#FFFFFF"
     highlight: str = Field("#FFD400", description="Color of the word being spoken.")
+    keywords: list[str] = Field(
+        default_factory=list,
+        description="Key words to emphasise in captions (matched case-insensitively by word stem).",
+    )
+    keyword_color: str = Field("#FF4D4D", description="Color of key words when not being spoken.")
     uppercase: bool = True
     y: float = Field(specs.CAPTION_Y, ge=0.3, le=0.78, description="Vertical center, fraction of height.")
 

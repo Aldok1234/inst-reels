@@ -1,15 +1,26 @@
-# reels-agent — AI-монтажёр Instagram Reels
+# inst-reels — монтажёр и сценарист Instagram Reels
 
-Claude планирует монтаж (хук, нарезка, кадрирование 9:16, субтитры, заголовки),
-ffmpeg рендерит. Видео остаётся на вашем компьютере: в API уходят только текст
-транскрипта и маленькие превью-кадры.
+Два агента Claude Code в одном репозитории:
+
+- **Монтажёр** (`/montage`). Пришлите видео в чат, получите готовый рилс:
+  вырезаны паузы и оговорки, хук стоит первым, субтитры с подсветкой слов и
+  ключевыми словами, заголовок, 1080×1920, −14 LUFS. Правки пишите текстом.
+- **Сценарист** (`/script`). Надиктуйте мысли, получите сценарий (3 варианта
+  хука, тезисы, концовка). Всё ценное сохраняется в **банк идей**
+  ([ideas/BANK.md](ideas/BANK.md)).
+
+Монтажёр находит сценарий к видео в `scripts/` и монтирует по нему.
+
+## Вручную (без Claude)
 
 ```bash
-pip install -e .          # нужен ffmpeg в PATH
-ant auth login            # или export ANTHROPIC_API_KEY=...
-reels-agent edit raw.mp4 --language ru --brief "3 ошибки в монтаже, CTA: сохрани" -o reel.mp4
-reels-agent edit raw.mp4 --no-ai -o reel.mp4         # без ИИ: вырезать паузы + субтитры
-reels-agent render reel.project.json -o reel_v2.mp4  # перерендер после ручных правок
+pip install -e .   # нужен ffmpeg
+python -m reels_agent prepare raw.mp4 --work-dir .reels_work/x   # анализ + стартовый план
+python -m reels_agent render .reels_work/x/project.json -o reel.mp4
+python -m reels_agent edit raw.mp4 --no-ai -o reel.mp4           # просто вырезать паузы + субтитры
 ```
 
-База знаний о Reels: [docs/REELS_GUIDE.md](docs/REELS_GUIDE.md). Тесты: `pytest`.
+Без Claude Code тоже можно: `reels-agent edit raw.mp4 --brief "..."` с API-ключом
+(`ant auth login` или `ANTHROPIC_API_KEY`).
+
+База знаний о Reels: [docs/REELS_GUIDE.md](docs/REELS_GUIDE.md). Тесты: `python -m pytest -q`.
