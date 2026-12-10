@@ -1,0 +1,10 @@
+.reels_work/
+__pycache__/
+*.egg-info/
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.project.json
+*.words.json
+.venv/

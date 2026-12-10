@@ -1,0 +1,23 @@
+[project]
+name = "reels-agent"
+version = "0.1.0"
+description = "AI-монтажёр Instagram Reels: Claude планирует монтаж, ffmpeg рендерит"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=2.19",
+    "pydantic>=2",
+    "faster-whisper>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+reels-agent = "reels_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["reels_agent"]
