@@ -133,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
         sp.add_argument("--work-dir", default=".reels_work")
         sp.add_argument("--music", help="фоновая музыка (mp3/wav)")
         sp.add_argument("--language", default="ru", help="язык речи для Whisper")
-        sp.add_argument("--whisper-model", default="small", help="tiny/base/small/medium/large-v3")
+        sp.add_argument("--whisper-model", default="medium", help="tiny/base/small/medium/large-v3")
         sp.add_argument("--no-captions", action="store_true", help="без субтитров и транскрипции")
         sp.add_argument("--max-duration", type=float, default=90.0)
 

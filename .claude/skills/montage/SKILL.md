@@ -31,7 +31,7 @@ python -m reels_agent prepare "<видео>" --work-dir .reels_work/NAME
 
 Выведет транскрипт фразами. Пословные тайминги — в `.reels_work/NAME/overview.json`
 (`sources[0].words`), стартовый план (паузы уже вырезаны) — в `.reels_work/NAME/project.json`.
-Если Whisper явно ошибается в словах — перезапусти с `--whisper-model medium`.
+Модель Whisper по умолчанию `medium`; если слова всё равно путаются — `--whisper-model large-v3` (медленнее).
 
 ## 2. Найди сценарий
 

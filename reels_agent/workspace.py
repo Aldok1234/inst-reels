@@ -19,7 +19,7 @@ class Workspace:
     work_dir: Path
     music_path: str | None = None
     language: str | None = None
-    whisper_model: str = "small"
+    whisper_model: str = "medium"
     transcribe_speech: bool = True
     log: Callable[[str], None] = print
     infos: list[media.MediaInfo] = field(default_factory=list)

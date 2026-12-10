@@ -14,6 +14,20 @@ class Word:
     text: str
 
 
+def _load_audio(path: str | Path, sr: int = 16000):
+    """Decode to 16 kHz mono float32 with ffmpeg (avoids PyAV version breakage)."""
+    import subprocess
+
+    import numpy as np
+
+    proc = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-ac", "1", "-ar", str(sr),
+         "-f", "s16le", "-"],
+        capture_output=True, check=True,
+    )
+    return np.frombuffer(proc.stdout, np.int16).astype(np.float32) / 32768.0
+
+
 def transcribe(path: str | Path, model_size: str = "small", language: str | None = None,
                cache_dir: str | Path | None = None) -> list[Word]:
     """Return words with timestamps. Results are cached next to the work dir."""
@@ -27,7 +41,7 @@ def transcribe(path: str | Path, model_size: str = "small", language: str | None
 
     model = WhisperModel(model_size, device="auto", compute_type="int8")
     segments, _ = model.transcribe(
-        str(path), language=language, word_timestamps=True, vad_filter=True,
+        _load_audio(path), language=language, word_timestamps=True, vad_filter=True,
     )
     words = [
         Word(round(w.start, 3), round(w.end, 3), w.word.strip())
